@@ -1,0 +1,35 @@
+import cv2
+import matplotlib.pyplot as plt
+import numpy as np
+image=cv2.imread('color.jpg')
+image_rgb=cv2.cvtColor(image,cv2.COLOR_BGR2RGB)
+plt.imshow(image_rgb)
+plt.title('RGB image')
+plt.show()
+grey_image=cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)
+plt.imshow(grey_image,cmap='gray')
+plt.title('Gray image')
+plt.show()
+crop_image=image[400:600,720:1000]
+crop_rgb=cv2.cvtColor(crop_image,cv2.COLOR_BGR2RGB)
+plt.imshow(crop_rgb)
+plt.title('Cropped region')
+plt.show()
+(h,w)=image.shape[:2]
+center=(w//2,h//2)
+m=cv2.getRotationMatrix2D(center,45,1.0)
+rotated=cv2.warpAffine(image,m,(w,h))
+rotated_rgb=cv2.cvtColor(rotated,cv2.COLOR_BGR2RGB)
+plt.imshow(rotated_rgb)
+plt.title('Rotatated image')
+plt.show()
+brightness_matrix=np.ones(image.shape,dtype='uint8')*100
+brighter=cv2.add(image,brightness_matrix)
+brighter_rgb=cv2.cvtColor(brighter,cv2.COLOR_BGR2RGB)
+plt.imshow(brighter_rgb)
+plt.title('Brighter Image')
+plt.show()
+cv2.imwrite('Greyscaled_image.jpg',grey_image)
+cv2.imwrite('Cropped_image.jpg',crop_rgb)
+cv2.imwrite('Rotated_image.jpg',rotated_rgb)
+cv2.imwrite('Brighter_image.jpg',brighter_rgb)
